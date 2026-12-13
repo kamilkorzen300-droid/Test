@@ -1,0 +1,868 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#29231d">
+<title>Korzenna – Kawiarnia & Bistro</title>
+
+<style>
+:root{
+--dark:#29231d;
+--brown:#574332;
+--gold:#c69a62;
+--cream:#f8f5ef;
+--green:#21864e;
+--red:#ad3737;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--cream);
+color:#39332d;
+line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{
+background:var(--dark);
+color:white;
+position:sticky;
+top:0;
+z-index:20;
+}
+.nav{
+min-height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.logo{
+font:bold 27px Georgia;
+color:var(--gold);
+}
+.logo small{
+display:block;
+color:white;
+font:10px Arial;
+letter-spacing:4px;
+text-align:center;
+}
+nav{display:flex;gap:17px}
+nav a:hover{color:var(--gold)}
+.menu{
+display:none;
+background:none;
+border:0;
+color:white;
+font-size:28px;
+}
+.btn{
+display:inline-block;
+background:var(--gold);
+color:var(--dark);
+border:0;
+border-radius:25px;
+padding:12px 21px;
+font-weight:bold;
+}
+.btn-dark{background:var(--dark);color:white}
+.btn-red{background:var(--red);color:white}
+section{padding:70px 0}
+.hero{
+min-height:540px;
+display:flex;
+align-items:center;
+color:white;
+background:
+linear-gradient(90deg,#211b17ed,#211b1770),
+url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+.hero-content{max-width:720px}
+.eyebrow{
+color:var(--gold);
+letter-spacing:3px;
+text-transform:uppercase;
+font-size:12px;
+font-weight:bold;
+}
+h1{
+font:bold clamp(42px,7vw,72px)/1.1 Georgia;
+margin:20px 0;
+}
+h2{font:bold clamp(29px,5vw,42px) Georgia;color:var(--dark)}
+.heading{
+text-align:center;
+max-width:700px;
+margin:0 auto 35px;
+}
+.heading p{color:#777}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+.card{
+background:white;
+border-radius:14px;
+overflow:hidden;
+box-shadow:0 6px 20px #0000000c;
+}
+.card img{
+width:100%;
+height:210px;
+object-fit:cover;
+}
+.card-content{padding:20px}
+.card h3{font: bold 22px Georgia;color:var(--dark)}
+.about{background:white}
+.about-grid,.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+}
+.about-grid img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:14px;
+}
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+.feature{
+background:white;
+padding:25px;
+text-align:center;
+border-radius:12px;
+}
+.feature span{font-size:32px}
+.panel,.job-card,.contact-form{
+background:white;
+border-radius:14px;
+padding:25px;
+box-shadow:0 5px 20px #0000000a;
+}
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+.field{margin:0 0 15px}
+.field label{
+display:block;
+font-weight:bold;
+margin-bottom:5px;
+}
+.field input,.field textarea,.field select{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+background:white;
+}
+.field textarea{min-height:90px}
+.product-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid #eee;
+}
+.product-row input{
+width:75px;
+padding:9px;
+border:1px solid #ddd;
+border-radius:7px;
+}
+.cart{
+background:var(--dark);
+color:white;
+padding:18px;
+border-radius:12px;
+margin:20px 0;
+}
+.cart strong{color:var(--gold);font-size:23px}
+.promo{background:var(--dark);color:white;text-align:center}
+.promo h2{color:white}
+.promo-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:25px;
+}
+.promo-box{
+padding:22px;
+background:#ffffff10;
+border:1px solid #ffffff25;
+border-radius:12px;
+}
+.promo-box strong{
+display:block;
+color:var(--gold);
+font-size:22px;
+}
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+}
+.gallery img{
+width:100%;
+height:230px;
+object-fit:cover;
+border-radius:12px;
+}
+.job{background:#eee7dc}
+.job-card ul{padding-left:22px}
+.contact-info{
+background:white;
+padding:25px;
+border-radius:14px;
+}
+footer{
+background:var(--dark);
+color:white;
+text-align:center;
+padding:35px 0;
+}
+footer p{color:#bbb;font-size:13px}
+.float{
+position:fixed;
+right:14px;
+z-index:15;
+padding:12px 17px;
+border-radius:25px;
+color:white;
+font-weight:bold;
+}
+.float-call{bottom:68px;background:var(--brown)}
+.float-wa{bottom:13px;background:#21864e}
+#admin-open{
+position:fixed;
+bottom:13px;
+left:13px;
+z-index:25;
+background:var(--dark);
+color:white;
+border:1px solid var(--gold);
+padding:11px 15px;
+border-radius:25px;
+}
+#admin{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:#f2efe9;
+overflow:auto;
+color:var(--dark);
+}
+.admin-wrap{
+max-width:1050px;
+margin:auto;
+padding:20px;
+}
+.admin-head{
+background:var(--dark);
+color:white;
+border-radius:12px;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+.admin-head h2{color:white}
+.admin-tabs{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:18px 0;
+}
+.admin-tabs button,.admin-btn{
+background:var(--gold);
+border:0;
+padding:11px 15px;
+border-radius:7px;
+font-weight:bold;
+}
+.admin-section{
+background:white;
+border-radius:12px;
+padding:22px;
+margin-bottom:16px;
+}
+.admin-section input,.admin-section textarea{
+width:100%;
+padding:11px;
+border:1px solid #ddd;
+border-radius:7px;
+margin:6px 0 14px;
+}
+.admin-section textarea{min-height:130px}
+.admin-item{
+background:#f4f1eb;
+padding:12px;
+border-radius:8px;
+margin:9px 0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+}
+.admin-item button{
+border:0;
+padding:8px 11px;
+border-radius:5px;
+background:var(--red);
+color:white;
+}
+.admin-item .edit{background:var(--brown)}
+.hidden{display:none!important}
+.notice{
+padding:12px;
+border-radius:8px;
+background:#f4f1eb;
+margin:12px 0;
+}
+@media(max-width:800px){
+.menu{display:block}
+nav{
+display:none;
+position:absolute;
+top:75px;
+left:0;
+right:0;
+background:var(--dark);
+padding:20px;
+flex-direction:column;
+}
+nav.active{display:flex}
+.grid{grid-template-columns:repeat(2,1fr)}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+section{padding:48px 0}
+.grid,.features,.gallery,.promo-grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.hero{min-height:470px}
+.admin-wrap{padding:10px}
+.admin-section{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">KORZENNA
+<small>KAWIARNIA & BISTRO</small></a>
+<button class="menu" onclick="toggleMenu()">☰</button>
+<nav id="nav">
+<a href="#home">Główna</a>
+<a href="#oferta">Oferta</a>
+<a href="#zamowienie">Zamówienia</a>
+<a href="#galeria">Galeria</a>
+<a href="#praca">Praca</a>
+<a href="#kontakt">Kontakt</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+<div class="eyebrow">Kawiarnia & Bistro Korzenna</div>
+<h1>Smak, który tworzy wyjątkowe chwile!</h1>
+<p>Catering na rodzinne uroczystości, przyjęcia i spotkania firmowe.</p>
+<br>
+<a class="btn" href="#zamowienie">Zamów catering</a>
+</div>
+</section>
+
+<section id="oferta">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">Nasze smaki</div>
+<h2>Oferta cateringowa</h2>
+<p>Wybierz propozycje na swoją uroczystość.</p>
+</div>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80" alt="Przekąski">
+<div class="card-content">
+<h3>Przekąski na zimno</h3>
+<p>Mini tortille, koreczki, roladki i kanapeczki.</p>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Potrawy">
+<div class="card-content">
+<h3>Przekąski na ciepło</h3>
+<p>Przekąski serowe i propozycje imprezowe.</p>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Sałatki">
+<div class="card-content">
+<h3>Sałatki</h3>
+<p>Gyros, jarzynowa, z kurczakiem i inne.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about">
+<div class="container about-grid">
+<div>
+<div class="eyebrow">Poznaj nas</div>
+<h2>Korzenna – z sercem do gotowania</h2>
+<p>Smaczne propozycje na spotkania rodzinne, przyjęcia i wydarzenia firmowe.</p>
+<a class="btn btn-dark" href="#kontakt">Skontaktuj się</a>
+</div>
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80" alt="Catering">
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="heading">
+<div class="eyebrow">Dlaczego my?</div>
+<h2>Wspólne chwile smakują lepiej</h2>
+</div>
+<div class="features">
+<div class="feature"><span>🍴</span><h3>Różnorodna oferta</h3><p>Przekąski i sałatki na różne okazje.</p></div>
+<div class="feature"><span>🚗</span><h3>Dostawa</h3><p>Warunki dostawy do uzgodnienia.</p></div>
+<div class="feature"><span>🎉</span><h3>Twoja uroczystość</h3><p>Catering na spotkania i przyjęcia.</p></div>
+</div>
+</div>
+</section>
+
+<section id="zamowienie">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">Zaplanuj przyjęcie</div>
+<h2>Skomponuj zamówienie</h2>
+<p>Wybierz produkty i wyślij zapytanie.</p>
+</div>
+<div class="panel">
+<div class="form-grid">
+<div class="field">
+<label for="guests">Liczba gości</label>
+<input id="guests" type="number" min="1" value="10">
+</div>
+<div class="field">
+<label for="event">Rodzaj imprezy</label>
+<select id="event">
+<option>Urodziny</option>
+<option>Imieniny</option>
+<option>Spotkanie rodzinne</option>
+<option>Impreza firmowa</option>
+<option>Inna uroczystość</option>
+</select>
+</div>
+<div class="field">
+<label for="date">Data imprezy</label>
+<input id="date" type="date">
+</div>
+<div class="field">
+<label for="delivery">Odbiór</label>
+<select id="delivery">
+<option>Dostawa – do uzgodnienia</option>
+<option>Odbiór osobisty</option>
+</select>
+</div>
+</div>
+
+<h3>Produkty</h3>
+<div id="products"></div>
+
+<div class="cart">
+<p>Wybrane produkty: <strong id="count">0</strong></p>
+<p>Wartość znanych cen: <strong id="total">0,00 zł</strong></p>
+<small id="estimate"></small>
+</div>
+
+<div class="field">
+<label for="customer">Imię i nazwisko</label>
+<input id="customer" required>
+</div>
+<div class="field">
+<label for="customerPhone">Telefon</label>
+<input id="customerPhone" type="tel" required>
+</div>
+<div class="field">
+<label for="notes">Uwagi</label>
+<textarea id="notes"></textarea>
+</div>
+
+<button class="btn" style="width:100%" onclick="submitOrder()">Wyślij zapytanie przez WhatsApp</button>
+<p class="notice">Zamówienie jest zapytaniem. Termin i ostateczna cena wymagają potwierdzenia przez Bistro.</p>
+</div>
+</div>
+</section>
+
+<section class="promo">
+<div class="container">
+<div class="eyebrow">Korzenna poleca</div>
+<h2>Wyjątkowe okazje</h2>
+<div id="promo-public" class="promo-grid"></div>
+</div>
+</section>
+
+<section id="galeria">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">Nasze inspiracje</div>
+<h2>Galeria smaków</h2>
+<p>Przykładowe zdjęcia do zastąpienia własnymi fotografiami.</p>
+</div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80" alt="Potrawy">
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Sałatka">
+<img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80" alt="Przekąski">
+</div>
+</div>
+</section>
+
+<section class="job" id="praca">
+<div class="container">
+<div class="job-card">
+<div class="eyebrow">Dołącz do nas</div>
+<h2>Szukamy pracownika!</h2>
+<div id="job-public"></div>
+<div class="notice">
+<b>Zainteresowany/a?</b>
+<p>Skontaktuj się z nami telefonicznie lub przez WhatsApp.</p>
+<a href="#kontakt" class="btn">Napisz do nas</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="kontakt">
+<div class="container">
+<div class="heading">
+<div class="eyebrow">Jesteśmy do dyspozycji</div>
+<h2>Skontaktuj się z nami</h2>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<h2>Korzenna</h2>
+<p>📍 <span id="address-public">Adres do uzupełnienia</span></p>
+<p>📞 <span id="phone-public">Telefon do uzupełnienia</span></p>
+<a class="btn btn-dark" id="call-link" href="#kontakt">Zadzwoń</a>
+</div>
+<div class="contact-form">
+<h3>Szybkie zapytanie</h3>
+<form id="contact-form">
+<div class="field">
+<label for="cname">Imię</label>
+<input id="cname" required>
+</div>
+<div class="field">
+<label for="cphone">Telefon</label>
+<input id="cphone" required type="tel">
+</div>
+<div class="field">
+<label for="cmessage">Wiadomość</label>
+<textarea id="cmessage" required></textarea>
+</div>
+<button class="btn" type="submit">Wyślij przez WhatsApp</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="logo">KORZENNA</div>
+<p>Kawiarnia & Bistro</p>
+<p>© <span id="year"></span> Korzenna</p>
+</div>
+</footer>
+
+<a class="float float-call" id="float-call" href="#kontakt">📞 Zadzwoń</a>
+<a class="float float-wa" id="float-wa" href="#kontakt">WhatsApp</a>
+
+<button id="admin-open" onclick="openAdmin()">⚙ Panel administratora</button>
+
+<div id="admin">
+<div class="admin-wrap">
+
+<div id="login" class="admin-section" style="max-width:420px;margin:70px auto">
+<h2>🔐 Panel administratora</h2>
+<p>Wpisz login i hasło.</p>
+<input id="username" type="text" placeholder="Login administratora">
+<input id="password" type="password" placeholder="Hasło administratora">
+<p id="login-error" style="color:#ad3737"></p>
+<button class="admin-btn" onclick="login()">Zaloguj się</button>
+<button class="admin-btn" onclick="closeAdmin()">Zamknij</button>
+<p style="font-size:12px;color:#777">Panel demonstracyjny. Hasło w kodzie strony nie jest bezpiecznym uwierzytelnianiem.</p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="admin-head">
+<div>
+<h2>Korzenna – Administrator</h2>
+<small>Zarządzanie stroną</small>
+</div>
+<button class="admin-btn" onclick="closeAdmin()">Wyloguj</button>
+</div>
+
+<div class="admin-tabs">
+<button onclick="tab('products')">Produkty</button>
+<button onclick="tab('promo')">Promocje</button>
+<button onclick="tab('job')">Ogłoszenie o pracę</button>
+<button onclick="tab('contact')">Kontakt</button>
+<button onclick="tab('orders')">Zamówienia</button>
+<button onclick="tab('backup')">Kopia danych</button>
+</div>
+
+<div id="admin-content"></div>
+</div>
+</div>
+</div>
+
+<script>
+"use strict";
+
+const ADMIN_USERNAME="administrator";
+const ADMIN_PASSWORD="korzenna2222";
+
+const DEFAULT_PRODUCTS=[
+{name:"Mini tortilla",price:0},
+{name:"Koreczki",price:0},
+{name:"Roladki nadziewane",price:0},
+{name:"Mini kanapeczki",price:0},
+{name:"Nuggetsy",price:0},
+{name:"Przekąski serowe",price:0},
+{name:"Sałatka gyros",price:0},
+{name:"Sałatka jarzynowa",price:0},
+{name:"Sałatka z kurczakiem",price:0},
+{name:"Sałatka z łososiem",price:0}
+];
+
+const DEFAULT_PROMOS=[
+{title:"Urodziny",text:"Smaczny poczęstunek dla rodziny i przyjaciół."},
+{title:"Spotkania rodzinne",text:"Przekąski na wspólne chwile."},
+{title:"Firmowe wydarzenia",text:"Catering na spotkania i uroczystości."}
+];
+
+const DEFAULT_JOB=`Kawiarnia & Bistro Korzenna zaprasza do współpracy!
+
+Stanowisko: Pomoc kuchenna / Pracownik gastronomii (K/M)
+
+Obowiązki:
+• Pomoc w przygotowywaniu potraw i przekąsek.
+• Przygotowywanie składników.
+• Dbanie o porządek.
+• Współpraca z zespołem.
+
+Oczekujemy:
+• Zaangażowania i sumienności.
+• Odpowiedzialności.
+• Umiejętności pracy w zespole.
+• Doświadczenie będzie atutem.
+
+Oferujemy:
+• Pracę w przyjaznym zespole.
+• Miłą atmosferę.
+• Warunki zatrudnienia do uzgodnienia.`;
+
+function read(key,fallback){
+try{
+const raw=localStorage.getItem(key);
+return raw===null?fallback:JSON.parse(raw);
+}catch(e){return fallback}
+}
+
+function write(key,value){
+try{
+localStorage.setItem(key,JSON.stringify(value));
+return true;
+}catch(e){
+alert("Nie udało się zapisać danych. Sprawdź pamięć przeglądarki.");
+return false;
+}
+}
+
+let products=read("korzenna_products",DEFAULT_PRODUCTS);
+let promos=read("korzenna_promos",DEFAULT_PROMOS);
+let jobText=read("korzenna_job",DEFAULT_JOB);
+let contact=read("korzenna_contact",{phone:"",address:""});
+let orders=read("korzenna_orders",[]);
+let cart={};
+
+function safe(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll("#nav a").forEach(a=>{
+a.addEventListener("click",()=>{
+document.getElementById("nav").classList.remove("active");
+});
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function phone(){
+return String(contact.phone||"").replace(/\D/g,"");
+}
+
+function updateContact(){
+document.getElementById("address-public").textContent=contact.address||"Adres do uzupełnienia";
+document.getElementById("phone-public").textContent=contact.phone||"Telefon do uzupełnienia";
+
+const p=phone();
+const call=p?"tel:"+p:"#kontakt";
+const wa=p?"https://wa.me/"+p:"#kontakt";
+
+document.getElementById("call-link").href=call;
+document.getElementById("float-call").href=call;
+document.getElementById("float-wa").href=wa;
+}
+
+function renderPromos(){
+document.getElementById("promo-public").innerHTML=promos.length?
+promos.map(x=>`
+<div class="promo-box">
+<strong>${safe(x.title)}</strong>
+${safe(x.text).replace(/\n/g,"<br>")}
+</div>`).join("")
+:'<div class="promo-box">Zapytaj o aktualne propozycje.</div>';
+}
+
+function renderJob(){
+document.getElementById("job-public").innerHTML=
+safe(jobText).replace(/\n/g,"<br>");
+}
+
+function renderProducts(){
+document.getElementById("products").innerHTML=products.map((p,i)=>`
+<div class="product-row">
+<div>
+<b>${safe(p.name)}</b><br>
+<small>${p.price>0?Number(p.price).toFixed(2)+" zł / szt.":"Cena do uzgodnienia"}</small>
+</div>
+<input aria-label="Ilość ${safe(p.name)}"
+type="number" min="0" max="999"
+value="${cart[i]||0}"
+onchange="setQuantity(${i},this.value)">
+</div>`).join("")||"<p>Brak produktów.</p>";
+
+updateCart();
+}
+
+function setQuantity(i,value){
+cart[i]=Math.max(0,Math.min(999,Number(value)||0));
+updateCart();
+}
+
+function updateCart(){
+let count=0,total=0,unknown=false;
+
+products.forEach((p,i)=>{
+const n=cart[i]||0;
+count+=n;
+if(n){
+if(Number(p.price)>0)total+=n*Number(p.price);
+else unknown=true;
+}
+});
+
+document.getElementById("count").textContent=count;
+document.getElementById("total").textContent=total.toFixed(2)+" zł";
+document.getElementById("estimate").textContent=
+unknown?"Niektóre ceny wymagają indywidualnej wyceny.":"";
+}
+
+function sendWhatsApp(message){
+const p=phone();
+
+if(!p){
+alert("Uzupełnij numer telefonu WhatsApp w panelu administratora.");
+return false;
+}
+
+window.open(
+"https://wa.me/"+p+"?text="+encodeURIComponent(message),
+"_blank",
+"noopener"
+);
+return true;
+}
+
+function submitOrder(){
+const name=document.getElementById("customer").value.trim();
+const customerPhone=document.getElementById("customerPhone").value.trim();
+const guests=Number(document.getElementById("guests").value);
+
+const chosen=products.map((p,i)=>({
+name:p.name,
+quantity:cart[i]||0,
+price:Number(p.price)||0
+})).filter(x=>x.quantity>0);
+
+if(!name||!customerPhone){
+alert("Uzupełnij imię i telefon.");
+return;
+}
+
+if(!Number.isInteger(guests)||guests<1){
+alert("Podaj prawidłową liczbę gości.");
+return;
+}
+
+if(!chosen.length){
+alert("Wybierz przynajmniej jeden produkt.");
+return;
+}
+
+if(!phone()){
+alert("Uzupełnij numer WhatsApp w panelu administratora.");
+return;
+}
+
+const order={
+id:Date.now(),
+date:new Date().toLocaleString("pl-PL"),
+name,
+customerPhone,
+guests,
+event:document.getElementById("event").value,
+eventDate:document.getElementById("date").value,
+delivery:document.getElementById("delivery").value,
+items:chosen,
+notes:document.getElementById("notes").value
+};
+
+const message=`Dzień dobry! Proszę o wycenę cateringu Korzenna.
+Imię: ${order.name}
+Telefon: ${order.customerPhone}
+Liczba gości: ${guests}
+Okazja: ${order.event}
+Data: ${order.ev
